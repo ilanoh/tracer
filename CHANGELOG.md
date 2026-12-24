@@ -24,6 +24,9 @@ npm release; check the installed package version before relying on them.
 - The first stage sweep runs once per fit. It was repeated by the global, L2D
   and RSB families and for every frontier target, on the same split and seed, so
   the selected pipelines are unchanged.
+- The OOD guard keeps its reference embeddings in float32 and finds neighbours
+  with one matrix product, where scikit-learn converted the whole reference to
+  float64 on every call. Rows the policy already deferred are no longer checked.
 
 ### Documentation
 - Document direct student predictions, teacher deferral and the OOD guard.
@@ -35,11 +38,6 @@ npm release; check the installed package version before relying on them.
   fixed-label fitting does not train a general zero-shot model or its encoder.
 - Correct stale integration examples and unsupported latency, savings and
   monotonic-coverage claims. Keep historical paper results identified as such.
-
-### Performance
-- The OOD guard keeps its reference embeddings in float32 and finds neighbours
-  with one matrix product, where scikit-learn converted the whole reference to
-  float64 on every call. Rows the policy already deferred are no longer checked.
 
 ### Fixed
 - Make direct `fit()` transactional as well as `update()`: partial reports,
